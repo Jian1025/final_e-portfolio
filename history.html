@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>History Lesson — A Vintage Timeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     HISTORY LESSON — Vintage Parchment Timeline
+     Single-file HTML. No frameworks. Inline CSS + JS only.
+     ============================================================ */
+
+  :root {
+    --parchment:       #f3ead3;
+    --parchment-dark:  #e7dbb7;
+    --parchment-edge:  #c9b889;
+    --ink:             #2b1f12;
+    --ink-soft:        #5a4326;
+    --ink-muted:       #8b7450;
+    --rule:            #6a4f2a;
+    --rule-soft:       #8c6e3e;
+    --accent-red:      #9b3a2a;
+    --accent-green:    #4b6a3e;
+    --accent-navy:     #2c3e5c;
+    --accent-ochre:    #b87828;
+    --accent-emerald:  #3b6f58;
+    --accent-plum:     #6b3a5c;
+    --accent-teal:     #2f6b72;
+    --block-text:      #fffaf0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "EB Garamond", "Cormorant Garamond", Georgia, Cambria, serif;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(201,184,137,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(170,140,90,0.25) 0%, transparent 55%),
+      linear-gradient(180deg, var(--parchment) 0%, var(--parchment-dark) 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* Subtle paper grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(circle at 12% 34%, rgba(90,67,38,0.06) 1px, transparent 1.5px),
+      radial-gradient(circle at 78% 62%, rgba(90,67,38,0.05) 1px, transparent 1.5px),
+      radial-gradient(circle at 40% 80%, rgba(90,67,38,0.05) 1px, transparent 1.5px),
+      radial-gradient(circle at 60% 20%, rgba(90,67,38,0.04) 1px, transparent 1.5px);
+    background-size: 180px 180px, 220px 220px, 150px 150px, 200px 200px;
+    mix-blend-mode: multiply;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(6px);
+    background: rgba(243,234,211,0.88);
+    border-bottom: 1px solid var(--rule-soft);
+    box-shadow: 0 1px 0 rgba(90,67,38,0.1);
+    padding: 12px 0;
+  }
+  .nav-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-family: "Cinzel", serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: 0.2s;
+  }
+  .nav a:hover {
+    border-color: var(--rule);
+    background: rgba(201,184,137,0.25);
+  }
+  .nav a.active {
+    color: var(--accent-red);
+    border-color: var(--accent-red);
+  }
+
+  /* ---------- HEADER ---------- */
+  header.page-header {
+    position: relative;
+    z-index: 1;
+    padding: 48px 24px 24px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  header .ornament {
+    font-size: 1.5rem;
+    color: var(--rule);
+    letter-spacing: 0.5em;
+    margin-bottom: 8px;
+  }
+  header h1 {
+    font-family: "Cinzel", serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin: 0 0 10px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.4);
+  }
+  header .subtitle {
+    font-family: "EB Garamond", serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+  header .rule-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px auto 0;
+    max-width: 480px;
+  }
+  header .rule-ornament::before,
+  header .rule-ornament::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rule), transparent);
+  }
+  header .rule-ornament span {
+    color: var(--rule);
+    font-size: 0.9rem;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  main.wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 24px 48px;
+  }
+
+  .note {
+    text-align: center;
+    font-style: italic;
+    color: var(--ink-muted);
+    font-size: 0.95rem;
+    margin: 0 0 16px;
+  }
+
+  /* ---------- TIMELINE ---------- */
+  .timeline-scroller {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 24px 0 32px;
+    border: 1px solid var(--parchment-edge);
+    border-radius: 12px;
+    background:
+      linear-gradient(180deg, rgba(255,250,230,0.6), rgba(240,225,195,0.4)),
+      repeating-linear-gradient(180deg, rgba(106,79,42,0.03) 0 1px, transparent 1px 22px);
+    box-shadow:
+      inset 0 0 60px rgba(90,67,38,0.12),
+      0 2px 8px rgba(90,67,38,0.18);
+  }
+  .timeline-scroller::-webkit-scrollbar { height: 12px; }
+  .timeline-scroller::-webkit-scrollbar-track {
+    background: var(--parchment-dark);
+    border-radius: 6px;
+  }
+  .timeline-scroller::-webkit-scrollbar-thumb {
+    background: var(--rule-soft);
+    border-radius: 6px;
+    border: 2px solid var(--parchment-dark);
+  }
+
+  .timeline {
+    position: relative;
+    padding: 0 32px;
+    user-select: none;
+  }
+
+  .axis-label {
+    position: absolute;
+    top: -28px;
+    transform: translateX(-50%);
+    font-family: "Cinzel", serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    padding: 2px 4px;
+    white-space: nowrap;
+  }
+  .axis-label.bce {
+    color: var(--accent-red);
+  }
+  .axis-label.ce {
+    color: var(--accent-green);
+  }
+  .axis-tick {
+    position: absolute;
+    top: 2px;
+    width: 1px;
+    height: 24px;
+    background: var(--rule);
+  }
+
+  .bce-split {
+    position: absolute;
+    top: -60px;
+    bottom: -60px;
+    width: 2px;
+    background: var(--accent-red);
+    opacity: 0.5;
+    box-shadow: 0 0 12px rgba(155,58,42,0.4);
+  }
+
+  /* ---------- ROWS ---------- */
+  .row {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .row.european { top: 0; }
+  .row.chinese   { bottom: 0; }
+
+  /* ---------- ROW CAPTIONS (outside the scroll area, always visible) ---------- */
+  .row-caption {
+    font-family: "Cinzel", serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    padding: 8px 14px;
+    margin-bottom: 8px;
+    background: var(--parchment-dark);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(90,67,38,0.2);
+    display: inline-block;
+  }
+  .row-caption.bottom {
+    margin-top: 8px;
+    margin-bottom: 0;
+    display: block;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .row-label {
+    position: absolute;
+    font-family: "Cinzel", serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    left: 0;
+    padding: 4px 10px;
+    background: var(--parchment-dark);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(90,67,38,0.25);
+    z-index: 3;
+  }
+  .row-label.right { right: 32px; left: auto; }
+
+  .lane {
+    position: relative;
+    height: 42px;
+  }
+
+  /* ---------- PERIOD BLOCKS ---------- */
+  .block {
+    position: absolute;
+    height: 42px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(0,0,0,0.18);
+    color: var(--block-text);
+    font-family: "EB Garamond", serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.15;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: pointer;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.28),
+      inset 0 -2px 3px rgba(0,0,0,0.18),
+      0 2px 3px rgba(0,0,0,0.2);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  }
+  .block:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.35),
+      inset 0 -2px 3px rgba(0,0,0,0.18),
+      0 6px 10px rgba(0,0,0,0.3);
+    filter: brightness(1.08);
+    z-index: 10;
+  }
+  .block .block-dates {
+    display: block;
+    font-size: 0.62rem;
+    font-weight: 400;
+    opacity: 0.85;
+    margin-top: 1px;
+    font-family: "Cinzel", serif;
+    letter-spacing: 0.04em;
+  }
+  .block.bare-label {
+    font-size: 0.72rem;
+  }
+
+  /* color palette - vintage */
+  .col-1 { background: linear-gradient(180deg, #a53a2c, #7a261a); }   /* burgundy red   */
+  .col-2 { background: linear-gradient(180deg, #4a6b3e, #334f29); }   /* forest green   */
+  .col-3 { background: linear-gradient(180deg, #2f4666, #1f2f46); }   /* deep navy      */
+  .col-4 { background: linear-gradient(180deg, #b8761f, #8e560f); }   /* burnt ochre    */
+  .col-5 { background: linear-gradient(180deg, #3d7a5f, #265140); }   /* emerald        */
+  .col-6 { background: linear-gradient(180deg, #6c3a5b, #4b243f); }   /* plum           */
+  .col-7 { background: linear-gradient(180deg, #306e75, #1e4b51); }   /* teal           */
+  .col-8 { background: linear-gradient(180deg, #9a5d24, #6f3f13); }   /* copper brown   */
+  .col-9 { background: linear-gradient(180deg, #5a4a30, #3a2f1c); }   /* dark umber     */
+  .col-10{ background: linear-gradient(180deg, #6b3a2a, #4a271c); }   /* mahogany       */
+
+  /* ---------- TOOLTIP ---------- */
+  .tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: var(--ink);
+    color: #fdf3da;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    font-family: "Cinzel", serif;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--rule);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.35);
+    z-index: 1000;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .tooltip.show { opacity: 1; transform: translateY(0); }
+  .tooltip .tt-name { font-weight: 700; font-size: 0.92rem; }
+  .tooltip .tt-dates { opacity: 0.8; font-size: 0.75rem; margin-top: 2px; }
+
+  /* ---------- LEGEND ---------- */
+  .legend {
+    max-width: 1000px;
+    margin: 24px auto 0;
+    padding: 18px 22px;
+    background: rgba(255,250,230,0.55);
+    border: 1px dashed var(--rule-soft);
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    text-align: center;
+    font-style: italic;
+  }
+  .legend strong { color: var(--ink); font-style: normal; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    font-family: "Cinzel", serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- PRINT / EXPORT ---------- */
+  @media print {
+    body { background: #fff; }
+    .nav, .tooltip { display: none; }
+    .timeline-scroller { overflow: visible; box-shadow: none; }
+    .timeline { width: 2500px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html">Home</a>
+    <a href="resume.html">Resume</a>
+    <a href="projects.html" class="active">Projects</a>
+    <a href="contact.html">Contact</a>
+  </div>
+</nav>
+
+<header class="page-header">
+  <div class="ornament">❦ ❦ ❦</div>
+  <h1>A Timeline of History</h1>
+  <div class="subtitle">European and Chinese civilisations — from the Bronze Age to the present</div>
+  <div class="rule-ornament"><span>✦</span></div>
+</header>
+
+<main class="wrap">
+  <p class="note">Scroll horizontally to explore the full span of history. Hover any block to see exact dates.</p>
+
+  <div class="row-caption top">✦ European Civilisations</div>
+
+  <div class="timeline-scroller" id="scroller">
+    <div class="timeline" id="timeline"><!-- filled by JS --></div>
+  </div>
+
+  <div class="row-caption bottom">中华 · Chinese Dynasties ✦</div>
+
+  <div class="legend">
+    <strong>Reading the chart:</strong> European periods appear above the central rule, Chinese dynasties below.
+    Overlapping periods never collide — each row assigns its blocks to separate horizontal lanes where they would otherwise overlap.
+    Red shaded regions mark the BCE ↔ CE boundary.
+  </div>
+</main>
+
+<footer>A History Lesson — Vintage Edition</footer>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+/* ============================================================
+   HISTORY LESSON — Timeline Engine (vanilla JS, single-file)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- DATA ---------- */
+  const european = [
+    { name: "Roman Republic",          start: -509,  end: -27  },
+    { name: "Western Roman Empire",    start: -27,   end: 476  },
+    { name: "Eastern Roman Empire",    start: 330,   end: 1453 },
+    { name: "Middle Ages",             start: 476,   end: 1453 },
+    { name: "Frankish Kingdom",        start: 481,   end: 843  },
+    { name: "Kievan Rus'",             start: 882,   end: 1240 },
+    { name: "Duchy of Normandy",       start: 911,   end: 1204 },
+    { name: "Kingdom of England",      start: 927,   end: 1707 },
+    { name: "Holy Roman Empire",       start: 962,   end: 1806 },
+    { name: "Grand Duchy of Moscow",   start: 1283,  end: 1547 },
+    { name: "Ottoman Empire",          start: 1299,  end: 1923 },
+    { name: "Portuguese Empire",       start: 1415,  end: 1999 },
+    { name: "Spanish Empire",          start: 1492,  end: 1898 },
+    { name: "Tsardom of Russia",       start: 1547,  end: 1721 },
+    { name: "Dutch Republic",          start: 1581,  end: 1795 },
+    { name: "Commonwealth of England", start: 1649,  end: 1660 },
+    { name: "Russian Empire",          start: 1721,  end: 1917 },
+    { name: "First French Empire",     start: 1804,  end: 1815 },
+    { name: "German Confederation",    start: 1815,  end: 1866 },
+    { name: "Kingdom of Italy",        start: 1861,  end: 1946 },
+    { name: "Austro-Hungarian Empire", start: 1867,  end: 1918 },
+    { name: "German Empire",           start: 1871,  end: 1918 },
+    { name: "Soviet Union",            start: 1922,  end: 1991 },
+  ];
+
+  const chinese = [
+    { name: "Zhou \u5468",                        start: -1046, end: -256 },
+    { name: "Qin \u79e6",                         start: -221,  end: -207 },
+    { name: "Han \u6c49",                         start: -202,  end: 220  },
+    { name: "Three Kingdoms \u4e09\u56fd",        start: 220,   end: 280  },
+    { name: "Jin \u664b",                         start: 265,   end: 420  },
+    { name: "Northern & Southern Dynasties \u5357\u5317\u671d", start: 420, end: 589 },
+    { name: "Sui \u968b",                         start: 581,   end: 618  },
+    { name: "Tang \u5510",                       start: 618,   end: 907  },
+    { name: "Five Dynasties \u4e94\u4ee3",       start: 907,   end: 960  },
+    { name: "Song \u5b8b",                        start: 960,   end: 1279 },
+    { name: "Yuan \u5143",                        start: 1271,  end: 1368 },
+    { name: "Ming \u660e",                        start: 1368,  end: 1644 },
+    { name: "Qing \u6e05",                        start: 1636,  end: 1912 },
+  ];
+
+  /* ---------- SCALE ---------- */
+  const MIN_YEAR = -1100;   /* a little padding left of Zhou */
+  const MAX_YEAR = 2050;    /* a little padding right of 1999 */
+  const PX_PER_YEAR = 3;
+  const BLOCK_MIN_W = 46;   /* minimum rendered width for tiny periods */
+  const GAP_YEARS   = 4;    /* small visual gap between adjacent periods */
+
+  const TOTAL_WIDTH = (MAX_YEAR - MIN_YEAR) * PX_PER_YEAR;
+
+  /* ---------- YEAR <-> PX ---------- */
+  function yearToPx(y) { return (y - MIN_YEAR) * PX_PER_YEAR; }
+  function formatYear(y) {
+    if (y < 0)  return Math.abs(y) + " BCE";
+    if (y === 0) return "1 CE"; /* no year zero — treat 0 as 1 CE label */
+    return y + " CE";
+  }
+  function shortYear(y) {
+    if (y < 0) return Math.abs(y) + " BCE";
+    return y + "";
+  }
+
+  /* ---------- LANE ASSIGNMENT (greedy interval graph coloring) ---------- */
+  /* For a sorted list of periods, assign each to the first lane where
+     it doesn't overlap any previously placed period. Returns array with
+     `lane` field added to each entry. */
+  function assignLanes(periods) {
+    const sorted = periods.slice().sort((a, b) => a.start - b.start);
+    const lanes = []; /* each entry is [{end}] — list of occupied end-years */
+    sorted.forEach((p, i) => {
+      let placed = false;
+      for (let l = 0; l < lanes.length; l++) {
+        const occupancies = lanes[l];
+        const last = occupancies[occupancies.length - 1];
+        if (p.start >= last + GAP_YEARS) {
+          occupancies.push(p.end);
+          sorted[i].lane = l;
+          placed = true;
+          break;
+        }
+      }
+      if (!placed) {
+        lanes.push([p.end]);
+        sorted[i].lane = lanes.length - 1;
+      }
+    });
+    return sorted;
+  }
+
+  /* ---------- TOOLTIP ---------- */
+  const tooltipEl = document.getElementById('tooltip');
+  function showTooltip(block, p) {
+    tooltipEl.innerHTML =
+      '<span class="tt-name">' + p.name + '</span>' +
+      '<span class="tt-dates">' + formatYear(p.start) + ' – ' + formatYear(p.end) + '</span>';
+    tooltipEl.classList.add('show');
+  }
+  function moveTooltip(e) {
+    const x = Math.min(window.innerWidth  - 20, e.clientX + 14);
+    const y = Math.min(window.innerHeight - 20, e.clientY + 18);
+    tooltipEl.style.left = x + 'px';
+    tooltipEl.style.top  = y + 'px';
+  }
+  function hideTooltip() {
+    tooltipEl.classList.remove('show');
+  }
+
+  /* ---------- ASSEMBLE ---------- */
+  function renderAll() {
+    const timeline = document.getElementById('timeline');
+    timeline.style.width = TOTAL_WIDTH + 'px';
+
+    const euLanes = assignLanes(european);
+    const cnLanes = assignLanes(chinese);
+
+    /* Compute how many lanes each row occupies */
+    let euMax = 0, cnMax = 0;
+    euLanes.forEach(p => { if (p.lane > euMax) euMax = p.lane; });
+    cnLanes.forEach(p => { if (p.lane > cnMax) cnMax = p.lane; });
+    euMax += 1; cnMax += 1; /* lane count, index 0..N-1 */
+
+    const laneH = 42 + 6;   /* block height 42 + 6px gap */
+    const axisH = 32;       /* central rule height */
+    const topRowsH = euMax * laneH;
+    const botRowsH = cnMax * laneH;
+    const timelineH = topRowsH + axisH + botRowsH + 80; /* +80 for label space */
+
+    timeline.style.height = timelineH + 'px';
+
+    /* Axis sits in the middle, above the bottom row area */
+    const axisTop = topRowsH + 40; /* 40px breathing room above row labels */
+    const axis = document.createElement('div');
+    axis.className = 'axis';
+    axis.style.position = 'absolute';
+    axis.style.left = '0';
+    axis.style.right = '0';
+    axis.style.top = axisTop + 'px';
+    axis.style.height = axisH + 'px';
+    axis.style.borderTop = '2px solid var(--rule)';
+    axis.style.borderBottom = '2px solid var(--rule)';
+    axis.style.background = 'transparent';
+    timeline.appendChild(axis);
+
+    /* Axis end caps */
+    const capL = document.createElement('div');
+    capL.style.cssText = 'position:absolute;top:-8px;left:-8px;width:16px;height:44px;border:2px solid var(--rule);background:var(--parchment-dark);';
+    axis.appendChild(capL);
+    const capR = capL.cloneNode();
+    capR.style.left = 'auto';
+    capR.style.right = '-8px';
+    axis.appendChild(capR);
+
+    /* BCE/CE vertical split marker */
+    const split = document.createElement('div');
+    split.className = 'bce-split';
+    split.style.left = yearToPx(0) + 'px';
+    split.style.top = '-60px';
+    split.style.bottom = '-60px';
+    timeline.appendChild(split);
+
+    /* BCE/CE labels */
+    const bceLabel = document.createElement('div');
+    bceLabel.className = 'axis-label bce';
+    bceLabel.textContent = "BCE \u2190";
+    bceLabel.style.left = (yearToPx(0) - 12) + 'px';
+    bceLabel.style.top = (axisTop - 28) + 'px';
+    timeline.appendChild(bceLabel);
+
+    const ceLabel = document.createElement('div');
+    ceLabel.className = 'axis-label ce';
+    ceLabel.textContent = "\u2192 CE";
+    ceLabel.style.left = (yearToPx(0) + 12) + 'px';
+    ceLabel.style.top = (axisTop - 28) + 'px';
+    timeline.appendChild(ceLabel);
+
+    /* Year tick labels every 200 years */
+    const step = 200;
+    for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) {
+      if (y === 0) continue;
+      const isBCE = y < 0;
+      const tick = document.createElement('div');
+      tick.className = 'axis-tick';
+      tick.style.left = yearToPx(y) + 'px';
+      tick.style.top = (axisTop + 2) + 'px';
+      timeline.appendChild(tick);
+
+      const label = document.createElement('div');
+      label.className = 'axis-label ' + (isBCE ? 'bce' : 'ce');
+      label.textContent = formatYear(y);
+      label.style.left = yearToPx(y) + 'px';
+      label.style.top = (axisTop - 28) + 'px';
+      timeline.appendChild(label);
+    }
+
+    /* ---------- RENDER BLOCKS ---------- */
+    euLanes.forEach((p, idx) => {
+      const startPx = yearToPx(p.start);
+      let w = (p.end - p.start) * PX_PER_YEAR - GAP_YEARS * PX_PER_YEAR;
+      if (w < BLOCK_MIN_W) w = BLOCK_MIN_W;
+      const laneIdx = p.lane || 0;
+
+      const block = document.createElement('div');
+      block.className = 'block col-' + ((idx % 10) + 1);
+      block.style.left  = startPx + 'px';
+      block.style.width = w + 'px';
+      /* European lanes stack UPWARD from axis top */
+      block.style.bottom = (timelineH - axisTop) + 'px';
+      block.style.marginBottom = (laneIdx * laneH) + 'px';
+
+      const spanName = document.createElement('span');
+      spanName.textContent = p.name;
+      block.appendChild(spanName);
+      if (w > 90) {
+        const spanDates = document.createElement('span');
+        spanDates.className = 'block-dates';
+        spanDates.textContent = shortYear(p.start) + " – " + shortYear(p.end);
+        block.appendChild(spanDates);
+      }
+      block.addEventListener('mouseenter', () => showTooltip(block, p));
+      block.addEventListener('mousemove',  (e) => moveTooltip(e));
+      block.addEventListener('mouseleave', hideTooltip);
+      timeline.appendChild(block);
+    });
+
+    cnLanes.forEach((p, idx) => {
+      const startPx = yearToPx(p.start);
+      let w = (p.end - p.start) * PX_PER_YEAR - GAP_YEARS * PX_PER_YEAR;
+      if (w < BLOCK_MIN_W) w = BLOCK_MIN_W;
+      const laneIdx = p.lane || 0;
+
+      const block = document.createElement('div');
+      block.className = 'block col-' + ((idx % 10) + 1);
+      block.style.left  = startPx + 'px';
+      block.style.width = w + 'px';
+      /* Chinese lanes stack DOWNWARD from axis bottom */
+      block.style.top = (axisTop + axisH + laneIdx * laneH) + 'px';
+
+      const spanName = document.createElement('span');
+      spanName.textContent = p.name;
+      block.appendChild(spanName);
+      if (w > 90) {
+        const spanDates = document.createElement('span');
+        spanDates.className = 'block-dates';
+        spanDates.textContent = shortYear(p.start) + " – " + shortYear(p.end);
+        block.appendChild(spanDates);
+      }
+      block.addEventListener('mouseenter', () => showTooltip(block, p));
+      block.addEventListener('mousemove',  (e) => moveTooltip(e));
+      block.addEventListener('mouseleave', hideTooltip);
+      timeline.appendChild(block);
+    });
+
+    /* Auto-scroll to the BCE/CE boundary */
+    const scroller = document.getElementById('scroller');
+    requestAnimationFrame(() => {
+      scroller.scrollLeft = yearToPx(-100);
+    });
+  }
+
+  renderAll();
+})();
+</script>
+
+</body>
+</html>

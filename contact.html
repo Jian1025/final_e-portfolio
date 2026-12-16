@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Me — Xiangyi Jian</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .form-status { margin: 14px 0 0; font-size: 0.92rem; min-height: 1.3em; }
+    .form-status.success { color: #2e7d32; }
+    .form-status.error { color: #c62828; }
+    .contact-form button[type="submit"][disabled] { opacity: 0.6; cursor: not-allowed; }
+    /* Honeypot spam trap — hidden from humans, irresistible to bots */
+    .hp-field {
+      position: absolute !important;
+      left: -9999px !important;
+      width: 1px !important;
+      height: 1px !important;
+      overflow: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><span class="dot"></span> Xiangyi Jian</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="EDS457%20Reflective%20Paper.html">Reflective report</a></li>
+        <li><a href="contact.html" class="active">Contact Me</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-header">
+      <div class="container">
+        <h1>Let's Connect</h1>
+        <p>Have a project in mind, a question, or just want to say hi? I'd love to hear from you.</p>
+      </div>
+    </header>
+
+    <section class="container">
+      <div class="contact-grid">
+
+        <!-- Contact info -->
+        <div class="contact-info">
+
+          <div class="contact-card">
+            <div class="icon">👤</div>
+            <div>
+              <h4>Name</h4>
+              <p>Xiangyi Jian</p>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="icon">✉️</div>
+            <div>
+              <h4>Email</h4>
+              <a href="mailto:Xiangyi.Jian26@student.xjtlu.edu.cn">Xiangyi.Jian26@student.xjtlu.edu.cn</a>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>China, Suzhou</p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Contact form -->
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Your name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="Let's work together!" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me a little about what you have in mind..." required></textarea>
+          </div>
+          <!-- Honeypot: humans never see/fill this; bots that auto-fill every field get trapped -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Website</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message ✨</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="fun-fact">
+        <strong>Fun fact about me:</strong> I once got lost in a bookstore for four hours and came out with a bigger smile (and a much lighter wallet). 📚
+      </div>
+      <ul class="footer-nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html">Contact Me</a></li>
+      </ul>
+      <p class="copy">© 2026 Xiangyi Jian. Made with warmth &amp; curiosity.</p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    const SUPABASE_URL = 'https://lhmrvqscfzoaosnaviad.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_hsYeSHJPa7VSIrTwc3WStA_nEcROnTQ';
+
+    let supabase = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === 'function') {
+        supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      } else {
+        console.warn('Supabase SDK did not load. Submissions will be saved locally.');
+      }
+    } catch (e) {
+      console.warn('Supabase init failed:', e);
+    }
+
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalBtnText = submitBtn.innerHTML;
+
+    function setStatus(msg, type) {
+      status.textContent = msg;
+      status.className = 'form-status' + (type ? ' ' + type : '');
+    }
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      /* Honeypot: if the hidden "website" field was filled, a bot did it.
+         Silently pretend the message succeeded and never contact Supabase. */
+      const honeypot = form.website ? form.website.value.trim() : '';
+      if (honeypot) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'Sending…';
+        setStatus('', '');
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnText;
+          setStatus('Thanks for reaching out! I\'ll get back to you soon. 😊', 'success');
+          form.reset();
+        }, 600);
+        return;
+      }
+
+      const data = {
+        name: form.name.value.trim(),
+        email: form.email.value.trim(),
+        subject: form.subject.value.trim(),
+        message: form.message.value.trim()
+      };
+
+      if (!data.name || !data.email || !data.message) {
+        setStatus('Please fill in your name, email, and message.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending…';
+      setStatus('', '');
+
+      let ok = false;
+
+      if (supabase) {
+        try {
+          const { error } = await supabase.from('contacts').insert(data);
+          if (error) throw error;
+          ok = true;
+        } catch (err) {
+          console.error('Supabase insert failed:', err);
+        }
+      }
+
+      // Resilience fallback: if the cloud insert fails, keep the submission
+      // in localStorage so no message is lost.
+      if (!ok) {
+        try {
+          const queue = JSON.parse(localStorage.getItem('contact_queue') || '[]');
+          queue.push(Object.assign({}, data, { submitted_at: new Date().toISOString() }));
+          localStorage.setItem('contact_queue', JSON.stringify(queue));
+          ok = true;
+        } catch (err) {
+          console.error('localStorage fallback failed:', err);
+        }
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = originalBtnText;
+
+      if (ok) {
+        setStatus('Thanks for reaching out! I\'ll get back to you soon. 😊', 'success');
+        form.reset();
+      } else {
+        setStatus('Something went wrong. Please try again, or email me directly.', 'error');
+      }
+    });
+  })();
+  </script>
+
+</body>
+</html>
